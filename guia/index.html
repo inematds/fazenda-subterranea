@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fazenda subterrânea — como construir uma fazenda que produz comida sem depender do sol</title>
+<meta name="description" content="Horta de LED, peixes, galinhas, cogumelos e minhocas debaixo da terra. Veja como cada módulo funciona, a ordem de construção e o que ela não faz sozinha, com a fonte de cada número.">
+<meta property="og:title" content="Fazenda subterrânea: comida debaixo da terra, passo a passo">
+<meta property="og:description" content="Cinco módulos que se alimentam, a ordem de construção e os limites ditos com honestidade. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/fazenda-subterranea/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/fazenda-subterranea/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/fazenda-subterranea/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/fazenda-subterranea/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.luz,.ciclo,.gal,.sala,.rec{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ciclo{flex-direction:row;flex-wrap:wrap;align-items:center}
+.luz .led{background:#2a2306;border:1px solid var(--amb);border-radius:10px;padding:8px 12px;font:600 .82rem Sora,sans-serif;color:var(--amb-t)}
+.luz .torre,.luz .dli,.gal .gb,.sala .med,.rec .entra,.rec .mn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .82rem Sora,sans-serif;line-height:1.35}
+.luz small,.gal small,.sala small,.ciclo small{font:400 .72rem Inter,sans-serif;color:var(--mut)}
+.ciclo .no{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .8rem Sora,sans-serif;line-height:1.3}
+.ciclo .no.cur,.rec .mn.cur{border-color:var(--amb)}
+.ciclo .seta,.rec .seta{font:700 1.1rem Sora,sans-serif;color:var(--amb-t)}
+.gal .alerta{background:var(--badbg);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:8px 12px;font:700 .82rem Sora,sans-serif}
+.fimmotor{margin-top:6px;font:600 .82rem Sora,sans-serif;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🌱 Fazenda subterrânea</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">Os 5 módulos</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Fazenda subterrânea</span> <span class="esp">Como construir uma fazenda que produz comida sem depender do sol</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Comida debaixo da terra.</span> <span class="l">Cinco módulos, um ciclo.</span> <span class="l">Veja como se constrói.</span></span>
+</h1>
+<p class="lead">Se a comida faltasse amanhã, de onde ela viria? Esta página mostra, módulo por módulo, como funciona uma fazenda enterrada com horta de LED, peixes, galinhas, cogumelos e minhocas, em que ordem construir e, sem enfeite, o que ela não faz sozinha: depende de ração, de energia contínua e de conhecimento.</p>
+</div>
+<figure class="f2"><img alt="Banner Fazenda subterrânea: comida sem sol, como construir passo a passo" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#passos">Ver a ordem de construção</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e direto no navegador. É só ler.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cada número vem de uma fonte (FAO, NASA, Cornell, EPA e outras). Onde não há fonte, a página diz.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Os 5 módulos se alimentam: o resíduo de um é o alimento do outro.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Torres de hidroponia com alface sob luz de LED dentro de uma fazenda subterrânea" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer saber como produzir comida debaixo da terra, para a Terra, o espaço ou Marte, e o que de fato é preciso.</strong> Esta página traz três coisas:</p>
+<ul class="tres-j">
+<li>o mapa dos 5 módulos (horta de LED, peixes, galinhas, cogumelos e minhocas) e como um alimenta o outro;</li>
+<li>a ordem de construção em 8 passos, do terreno às galinhas;</li>
+<li>os limites sem enfeite: o que a fazenda não faz sozinha e o que você precisa consultar antes.</li>
+</ul>
+<p class="mut">O ponto de partida foi um reel de terceiro no Facebook. Esta página não reproduz o vídeo dele; ela organiza o que a literatura técnica diz.</p>
+<h2 style="margin-top:44px">O que é uma fazenda subterrânea</h2>
+<p class="sub">É uma produção de comida dentro de uma estrutura enterrada. Na superfície ficam só painéis solares, a ventilação, o poço e a porta. Lá dentro, a luz vem de LED, a água circula entre peixes e plantas, e o que sobra de cada parte vira alimento de outra.</p>
+
+<p class="analogia"><b>Como no dia a dia:</b> uma cozinha de restaurante sem desperdício. A casca da verdura alimenta as minhocas, as minhocas alimentam as galinhas, e o prato de um vira a matéria-prima do outro. A diferença é que aqui a cozinha inteira está debaixo da terra, e por isso ar, água e energia precisam ser controlados.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Produtor rural olhando o seu terreno ao pôr do sol" class="quem-img" height="507" loading="lazy" src="assets/quem-produtor.jpg" width="760"/>
+<h3>Você tem um terreno e quer produzir comida</h3>
+<p>Você quer saber se vale estudar uma estrutura enterrada, o que ela exige de água, energia e licença, e por onde começar sem gastar à toa.</p>
+<p class="usa">Usa: a ordem de construção</p></article>
+<article class="pub"><img alt="Família em casa olhando juntos um caderno de planejamento" class="quem-img" height="507" loading="lazy" src="assets/quem-familia.jpg" width="760"/>
+<h3>Você quer preparar a sua família para uma crise</h3>
+<p>Você pensa em segurança alimentar e quer separar o que é possível do que é promessa. A página mostra o que a fazenda faz e o que ela não faz sozinha.</p>
+<p class="usa">Usa: os limites e os riscos</p></article>
+<article class="pub"><img alt="Estudante de engenharia com um modelo de horta vertical sobre a mesa" class="quem-img" height="507" loading="lazy" src="assets/quem-estudante.jpg" width="760"/>
+<h3>Você estuda ou ensina agricultura do futuro</h3>
+<p>Você quer ligar a horta de LED, a aquaponia e a vermicompostagem à pesquisa de NASA e ESA para viver no espaço e em Marte.</p>
+<p class="usa">Usa: os 5 módulos e as fontes</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Grade com os módulos da fazenda subterrânea: horta de LED, peixes, galinhas, cogumelos, minhocas e energia" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>A ordem de construção, em 8 passos</h2>
+<p class="sub">Esta ordem é uma síntese feita a partir das dependências entre os módulos e dos riscos da pesquisa. Não existe uma fonte única que descreva uma fazenda subterrânea integrada, e a página não finge que existe.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Estudar o terreno e medir o radônio</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Vê o nível do lençol freático, o tipo de solo e a drenagem, e consulta a prefeitura e o órgão ambiental.</p></div>
+<div class="quem"><span class="tag prog">Um profissional</span><p>Mede o radônio, um gás que sai do solo e se acumula em espaço fechado abaixo do nível do terreno.</p></div>
+<p class="porque"><span>Por quê</span> A agência ambiental dos EUA (EPA) recomenda corrigir a partir de 4 pCi/L. Medir antes de ocupar evita descobrir o problema depois de construir.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Água e estrutura enterrada</h3></header>
+<div class="quem"><span class="tag prog">Um profissional</span><p>Perfura e licencia o poço, testa a água e faz a escavação, a contenção, a impermeabilização e a drenagem.</p></div>
+<p class="porque"><span>Por quê</span> O poço é a base de tudo. Em estrutura enterrada a umidade passa de 80% com frequência e condensa nas paredes, então a impermeabilização é o risco principal.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Ar e sensores, antes de entrar gente ou animal</h3></header>
+<div class="quem"><span class="tag prog">Um profissional</span><p>Instala os dutos de entrada e saída de ar, o desumidificador e os medidores de CO2 e de radônio.</p></div>
+<p class="porque"><span>Por quê</span> O CO2 acima de 40.000 ppm é perigo imediato à vida (NIOSH). Sensor de CO2 é barato e é obrigatório aqui.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Energia, com reserva</h3></header>
+<div class="quem"><span class="tag prog">Um profissional</span><p>Põe os painéis na superfície, o cabeamento e uma bateria ou gerador de reserva.</p></div>
+<p class="porque"><span>Por quê</span> LED, bombas e aeração dependem de eletricidade contínua. Com muitos peixes, uma queda de energia pode matar tudo em menos de 1 hora (FAO).</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Minhocário e cogumelos primeiro</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Começa pelos dois módulos de menor custo e menor energia. Aprende o ritmo com eles.</p></div>
+<p class="porque"><span>Por quê</span> O cogumelo-ostra em palha incuba em 14 a 28 dias (Cornell): é o primeiro alimento real, e o erro sai barato.</p>
+</article>
+<article class="passo">
+<header><span class="n">6</span><h3>Horta hidropônica com LED</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Monta as torres e aprende o ciclo dos nutrientes e da luz antes de ligar peixes.</p></div>
+<p class="porque"><span>Por quê</span> A luz é o alvo principal: o que importa é a quantidade de luz por dia, não uma receita única de cores.</p>
+</article>
+<article class="passo">
+<header><span class="n">7</span><h3>Aquaponia: peixes e plantas</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Monta o sistema, faz o biofiltro amadurecer e começa com poucos peixes, aumentando a ração aos poucos.</p></div>
+<p class="porque"><span>Por quê</span> Sem o biofiltro maduro, a amônia dos peixes sobe e os intoxica. A ração é a principal entrada de nutrientes do sistema (FAO).</p>
+</article>
+<article class="passo">
+<header><span class="n">8</span><h3>Galinheiro, por último</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Entra só quando o ar já está sob controle, com um plano para o esterco.</p></div>
+<p class="porque"><span>Por quê</span> Galinhas emitem amônia e CO2, e os cogumelos precisam de CO2 baixo. Os dois no mesmo ar são um conflito real a resolver na ventilação.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Os 5 módulos</p>
+<h2>Horta, peixes, galinhas, cogumelos e minhocas: o que cada um faz</h2>
+<p class="sub">Cada animação abaixo mostra um módulo com os dados dele. Os números vêm das fontes listadas em "Medido"; onde a pesquisa não achou número, a página não inventa.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Horta com luz de LED</span><button data-btn="" type="button">Pausar</button></div>
+<div class="luz">
+<p class="led" data-at="1">LED ligado: 16 h por dia</p>
+<p class="torre" data-at="2">🥬 🥬 🥬<br/><small>torre hidropônica</small></p>
+<p class="dli" data-at="3">Luz do dia, num estudo com alface: 11,5 mol/m² por dia</p>
+<p class="fimmotor" data-at="4">A sobra de folhas vai para o minhocário.</p>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Módulo 1</p>
+<h3>Horta hidropônica com LED</h3>
+<p class="bom">Plantas sem solo, com a luz de lâmpadas LED.</p>
+<p>As raízes ficam numa solução de nutrientes e a luz vem de LED. A NASA usa LED vermelho e azul em câmaras de plantas desde os anos 1990. Para alface, um estudo recomendou 11,5 mol de luz por m² por dia (16 horas), mas não há receita única de cores para todas as hortaliças.</p>
+<p class="analogia">Como no dia a dia: um sol de bolso. Você não decide a cor da lâmpada; decide quanta luz a planta recebe por dia.</p>
+<ul class="chips"><li>LED</li><li>nutrientes na água</li><li>luz por dia é o alvo</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>O ciclo dos peixes e das plantas</span><button data-btn="" type="button">Pausar</button></div>
+<div class="ciclo">
+<p class="no" data-at="1">🐟 Peixes<br/><small>soltam amônia</small></p>
+<p class="seta" data-at="2">→</p>
+<p class="no" data-at="2">🦠 Bactérias<br/><small>amônia → nitrato</small></p>
+<p class="seta" data-at="3">→</p>
+<p class="no" data-at="3">🥬 Plantas<br/><small>absorvem o nitrato</small></p>
+<p class="seta" data-at="4">→</p>
+<p class="no" data-at="4">💧 Água limpa<br/><small>volta aos peixes</small></p>
+</div>
+<p class="fimmotor" data-at="5">Dependência: a ração que os peixes comem vem de fora.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Módulo 2</p>
+<h3>Aquaponia: peixes e plantas</h3>
+<p class="bom">A água dos peixes aduba as plantas, e as plantas limpam a água.</p>
+<p>Para folhosas, o guia da FAO fala em 40 a 50 g de ração por m² de plantio por dia. A densidade máxima de peixes fica em 20 kg por 1.000 L em sistemas pequenos. Esses números são um guia, não uma regra exata, e o sistema ainda precisa de cálcio, potássio e ferro de fora.</p>
+<p class="analogia">Como no dia a dia: um aquário que adubou a horta. O dono ainda precisa dar comida aos peixes.</p>
+<ul class="chips"><li>ração de fora</li><li>biofiltro maduro</li><li>queda de energia é risco</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>O galinheiro e o esterco</span><button data-btn="" type="button">Pausar</button></div>
+<div class="gal">
+<p class="gb" data-at="1">🐔 Galinhas<br/><small>botam ovos todo dia</small></p>
+<p class="gb" data-at="2">🥚 Ovos<br/><small>vão para a mesa</small></p>
+<p class="gb" data-at="3">💩 Esterco<br/><small>vai ao minhocário</small></p>
+<p class="alerta" data-at="4">Nunca direto na água dos peixes.</p>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Módulo 3</p>
+<h3>Galinheiro</h3>
+<p class="bom">Dá ovos e esterco, e é o módulo que mais pesa no ar.</p>
+<p>Em galinheiro acima do solo, a literatura da Embrapa fala em cerca de 6 a 8 aves por m² no piso, com pé-direito de pelo menos 3 m. Para galinheiro totalmente enterrado e sem luz natural, a pesquisa não achou fonte confiável de densidade, luz e ventilação. Por isso ele é o último passo.</p>
+<p class="analogia">Como no dia a dia: o vizinho barulhento do prédio. Rende muito, mas exige que a ventilação e o esterco estejam resolvidos.</p>
+<ul class="chips"><li>ovos todo dia</li><li>amônia e CO2</li><li>esterco tratado</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>A sala escura dos cogumelos</span><button data-btn="" type="button">Pausar</button></div>
+<div class="sala">
+<p class="med" data-at="1">🌡 17 a 18 °C<br/><small>melhor qualidade</small></p>
+<p class="med" data-at="2">💨 CO2 abaixo de 800 ppm<br/><small>ostra, mais sensível</small></p>
+<p class="med" data-at="3">🔁 Troca todo o ar a cada 5 a 10 min<br/><small>regra geral</small></p>
+<p class="fimmotor" data-at="4">Substrato gasto vai para o minhocário.</p>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Módulo 4</p>
+<h3>Cogumelos</h3>
+<p class="bom">A sala escura onde o cogumelo-ostra cresce em palha.</p>
+<p>A universidade Cornell diz que fruticar em porão ou ambiente enterrado mantém a temperatura estável com pouco aquecimento ou resfriamento: um ponto a favor do subsolo. Em palha, o cogumelo-ostra incuba em 14 a 28 dias. O ponto sensível é o ar: CO2 alto gera hastes longas e chapéus pequenos.</p>
+<p class="analogia">Como no dia a dia: um porão de adega. O frio e o escuro ajudam, e o ar parado atrapalha.</p>
+<ul class="chips"><li>escuro</li><li>CO2 baixo</li><li>incuba em 14 a 28 dias</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>O minhocário que recicla tudo</span><button data-btn="" type="button">Pausar</button></div>
+<div class="rec">
+<p class="entra" data-at="1">Restos da horta + substrato dos cogumelos + lodo dos peixes</p>
+<p class="seta" data-at="2">↓</p>
+<p class="mn" data-at="2">🪱 Minhocas (Eisenia fetida)</p>
+<p class="seta" data-at="3">↓</p>
+<p class="mn" data-at="3">Húmus: adubo para as torres</p>
+<p class="fimmotor" data-at="4">Não vão: carne, laticínios, óleos, cítricos, alho, cebola.</p>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Módulo 5</p>
+<h3>Minhocário</h3>
+<p class="bom">Transforma o que sobra em adubo.</p>
+<p>A extensão da Universidade da Geórgia dá como faixa de temperatura de 13 a 25 °C e umidade do leito de 70 a 85%. A espécie mais usada é a minhoca-vermelha-da-califórnia. Segundo a mesma fonte, uma caixa de 0,09 m² de superfície dá conta de cerca de 0,45 kg de resíduo por semana.</p>
+<p class="analogia">Como no dia a dia: a composteira da cozinha, só que ligada à horta inteira.</p>
+<ul class="chips"><li>recicla resíduos</li><li>13 a 25 °C</li><li>leito úmido, não encharcado</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Horta LED</th><th>Aquaponia</th><th>Galinheiro</th><th>Cogumelos</th><th>Minhocário</th></tr></thead>
+<tbody>
+<tr><th>O que entrega</th><td>folhas</td><td>peixe e nutrientes para as plantas</td><td>ovos e esterco</td><td>cogumelos</td><td>adubo</td></tr>
+<tr><th>O que consome</th><td>energia e nutrientes</td><td>ração e energia</td><td>ração, ar e luz</td><td>palha ou serragem e ar</td><td>restos orgânicos</td></tr>
+<tr><th>Risco principal</th><td>energia</td><td>queda de energia</td><td>amônia e CO2</td><td>CO2 alto</td><td>excesso de umidade</td></tr>
+<tr><th>Quando entra</th><td>passo 6</td><td>passo 7</td><td>passo 8</td><td>passo 5</td><td>passo 5</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de decidir</h2>
+<div class="questao">
+<h3 class="q-tit">1 Dá para viver só do que uma fazenda dessas produz?</h3>
+<p class="sub">Não sozinha. Os sistemas fechados mais avançados do mundo ainda são de pesquisa, e uma horta de torre não alimenta uma família por conta própria.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que os números dizem</h3>
+<ul class="lista sim">
+<li><div><strong>40 a 50 m² de cultivo por pessoa</strong><span>só para calorias, segundo a NASA.</span></div></li>
+<li><div><strong>Ração, minerais e energia vêm de fora</strong><span>a aquaponia não fecha sozinha.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que ela faz bem</h3>
+<ul class="lista sim">
+<li><div><strong>Alimento fresco suplementar</strong><span>folhas, ovos, peixe e cogumelos.</span></div></li>
+<li><div><strong>Aprendizado</strong><span>o ciclo dos nutrientes, da luz e do ar.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> a horta é a despensa que complementa o supermercado, e não o supermercado inteiro.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2 O que pode dar errado debaixo da terra?</h3>
+<p class="sub">Três coisas invisíveis: o ar, o gás do solo e a umidade. Todas se medem com sensor, e nenhuma se resolve na intuição.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que medir</h3>
+<ul class="lista sim">
+<li><div><strong>CO2</strong><span>acima de 40.000 ppm é perigo imediato à vida (NIOSH); cogumelos pedem abaixo de 800 a 1.000 ppm.</span></div></li>
+<li><div><strong>Radônio</strong><span>corrigir a partir de 4 pCi/L (EPA); não existe nível seguro conhecido.</span></div></li>
+<li><div><strong>Umidade</strong><span>passa de 80% com frequência em estruturas enterradas e favorece mofo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que a pesquisa não achou</h3>
+<ul class="lista">
+<li><div><strong>Quantas trocas de ar por hora</strong><span>sem fonte confiável para este tipo de projeto.</span></div></li>
+<li><div><strong>Galinheiro enterrado</strong><span>sem fonte de densidade, luz e ventilação.</span></div></li>
+<li><div><strong>Segurança do esterco na água</strong><span>sem fonte; não ligue o galinheiro direto à água dos peixes.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o canário na mina de carvão. Aqui o canário é o sensor: ele avisa antes de você sentir.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que esta página não promete</h2>
+<p class="sub"><strong>Para entender, basta ler.</strong> Para construir, o caminho passa por licença, profissional e medição.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um terreno, e licença para usá-lo.</strong><span>Aquicultura tem norma ambiental (Resolução CONAMA 413/2009); a vigência atual e as regras do estado devem ser conferidas no órgão ambiental. Outorga de poço e vigilância sanitária: consulte localmente.</span></div></li>
+<li><div><strong>Energia contínua e reserva.</strong><span>LED, bombas e ventilação não podem parar.</span></div></li>
+<li><div><strong>Sensores de CO2 e de radônio, e ajuda profissional.</strong><span>Escavação, estrutura, elétrica e poço pedem engenheiro e técnico habilitados.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>A página não promete</h3>
+<ul class="lista">
+<li><div><strong>Alimentar uma família sozinha.</strong><span>A NASA fala em 40 a 50 m² por pessoa só para calorias.</span></div></li>
+<li><div><strong>Um passo a passo de obra.</strong><span>Ela mostra o mapa e a ordem; o projeto executivo é de quem é habilitado.</span></div></li>
+<li><div><strong>Custo total.</strong><span>Só há fonte para uma unidade pequena de aquaponia, sem iluminação artificial: cerca de US$ 3.000 em 2018 (Ohio State). O resto não tem fonte.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra a sua IA de chat (Claude, ChatGPT ou outra).</p></li>
+<li><p>Cole o pedido. A IA vai fazer perguntas sobre o seu terreno, a sua água, a sua energia e o seu orçamento.</p></li>
+<li><p>Leia a resposta: o que falta, o que consultar e por onde começar. A IA não compra nem muda nada.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Quero avaliar se vale estudar uma fazenda subterrânea (horta hidropônica com LED, aquaponia, galinheiro, cogumelos e minhocário). Antes de qualquer coisa, me explique em linguagem simples como esses cinco módulos se alimentam. Depois me faça perguntas, uma de cada vez, sobre o meu terreno (solo, lençol freático, drenagem), a minha água (poço ou rede), a minha energia (rede ou solar, e reserva), o clima da minha região e o meu orçamento. Diga o que falta para eu decidir, o que eu preciso consultar (órgão ambiental, vigilância sanitária, outorga de água, engenheiro) e por onde começar. Não invente números: quando citar um valor, diga a fonte, ou diga que não há fonte confiável. Não compre nada nem mude nada sem o meu sim. No fim, me dê um resumo de uma página.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem testar?</h3><p class="mut">Leia os 5 módulos e a ordem de construção acima. É o suficiente para conversar com um profissional.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não precisa baixar nada: é só ler e copiar o pedido. Quem quiser ver os arquivos e as fontes acha o repositório em <a href="https://github.com/inematds/fazenda-subterranea" target="_blank" rel="noopener">github.com/inematds/fazenda-subterranea</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">As fontes completas estão no <a href="https://github.com/inematds/fazenda-subterranea/blob/main/README.md" target="_blank" rel="noopener">README</a>, e a construção do zero, no <a href="https://github.com/inematds/fazenda-subterranea/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo fazenda-subterranea -->
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que está escrito nas fontes</h2>
+<div class="numeros">
+<div class="numero"><b>40 a 50 g</b><span>de ração por m² de plantio por dia, para folhosas na aquaponia. É um guia, não uma regra exata. Fonte: FAO, Technical Paper 589.</span></div>
+<div class="numero"><b>20 kg</b><span>de peixe por 1.000 L, a densidade máxima em unidades pequenas. Acima disso pede aeração mais complexa. Fonte: FAO, Technical Paper 589.</span></div>
+<div class="numero"><b>800 ppm</b><span>de CO2 é o limite para o cogumelo-ostra, que é mais sensível; para a maioria, abaixo de 1.000 ppm. Fonte: Cornell Small Farms.</span></div>
+<div class="numero"><b>4 pCi/L</b><span>é o nível de radônio a partir do qual a EPA recomenda corrigir. Fonte: EPA (agência ambiental dos EUA).</span></div>
+<div class="numero"><b>40 a 50 m²</b><span>de cultivo por pessoa, só para calorias. Fonte: Wheeler et al., NASA, Frontiers in Astronomy and Space Sciences, 2021.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fontes lidas diretamente: FAO 589 (via FarmHub), NMSU CR-680, Cornell Small Farms, UGA Extension, EPA, NASA e NIOSH. Os números de densidade de aves e de energia vieram de resumos de busca e devem ser conferidos no original. A lista completa está no README do projeto.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso saber de agricultura?</summary><p>Para entender, não. Para construir, vale começar pelos módulos de menor custo (minhocário e cogumelos) e aprender o ritmo antes de ligar peixes e galinhas.</p></details>
+<details><summary>Isso é legal? Preciso de licença?</summary><p>Depende do que você cria e de onde mora. Criação de peixes tem norma ambiental (Resolução CONAMA 413/2009), e cada estado tem regras próprias. Outorga do poço, vigilância sanitária para vender ovos e cogumelos e a norma de espaço confinado enterrado não foram encontradas na pesquisa: consulte o órgão local.</p></details>
+<details><summary>Quanto custa?</summary><p>Só há fonte para uma unidade pequena de aquaponia, sem iluminação artificial: cerca de US$ 3.000 em 2018 e cerca de US$ 4.800 em 2022 (Ohio State), sem frete, imposto e mão de obra. Escavação, estrutura enterrada, solar, poço e ventilação ficaram sem fonte.</p></details>
+<details><summary>Quanto tempo até o primeiro prato?</summary><p>Só o cogumelo tem fonte: a incubação leva de 10 a 28 dias, conforme o substrato (Cornell). Para alface, peixe e ovos, a pesquisa não achou tempos confiáveis.</p></details>
+<details><summary>Dá para fazer isso em Marte?</summary><p>É o que NASA e ESA estudam, com cultivo em ambiente controlado. Em Marte, o solo tem perclorato, então a hidroponia é o caminho de curto prazo. Lá, massa, energia e tempo de tripulação são o limite, e não há poço nem rede elétrica.</p></details>
+<details><summary>O reel mostra isso funcionando?</summary><p>O reel foi o ponto de partida desta página. A página não verificou a obra dele e não usa o vídeo; ela se baseia nas fontes técnicas citadas.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Se faltasse comida por um mês, quanto do que você come você saberia produzir?</h2>
+<p>O mapa da fazenda subterrânea, a ordem de construção e os limites são grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/fazenda-subterranea/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a><a href="https://github.com/inematds/fazenda-subterranea/blob/main/README.md" target="_blank" rel="noopener">Fontes (README)</a><a href="https://github.com/inematds/fazenda-subterranea" target="_blank" rel="noopener">O projeto no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Fazenda subterrânea · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/fazenda-subterranea" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='fazenda-subterranea-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

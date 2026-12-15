@@ -7,6 +7,11 @@
 - Reel baixado e transcrito (inemavox). Conteúdo: fazenda enterrada com horta hidropônica LED, aquaponia, galinheiro, cogumelos, minhocário; na superfície só painéis solares, ventilação, poço e porta.
 - Pesquisa com fontes pedida a um agente: `~/projetos/output/sobreviver-futuro/pesquisa.md` (copiar para o repo quando pronta).
 
+## Atualização 14:25
+- `pesquisa.md` pronta (30 fontes, lacunas marcadas). Guia montado em `guia/index.html`, `guia/en/`, `guia/es/` a partir de `~/projetos/output/fazenda-subterranea-guia/corpo.pt.html` (5 módulos com animação própria, 8 passos de construção, números só com fonte).
+- Imagens PT geradas pelo Codex em segundo plano por `~/projetos/output/fazenda-subterranea-guia/imagens.sh` (hero, banner, banner-grade, quem-produtor/familia/estudante). Faltam: banners en/es (rodar como em `~/projetos/output/desbloqueio-do-terminal-guia/banners-idiomas.sh`, trocando título/sub/linha/tiles).
+- Ainda sem: README en/es, PLAYBOOK.md, `pronto-para-revisar.py`, prints, revisor, publicação, vídeos.
+
 ## Falta (nesta ordem)
 1. Ler `pesquisa.md`; separar o que tem fonte do que não tem.
 2. Guia pelo padrão v2: `python3 ~/.claude/skills/projetos-landing-guia/assets/novo-guia.py fazenda-subterranea` (ver o fluxo no `CONTINUAR.md` de `~/projetos/desbloqueio-do-terminal`, que é o mesmo). Banners e fotos pelo Codex; revisor independente; `pronto-para-revisar.py`.
