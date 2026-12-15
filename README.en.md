@@ -6,7 +6,7 @@
 
 ## What it is
 
-A buried farm that produces food without relying on the sun: a hydroponic **garden** under LED light, **fish** that feed the plants (aquaponics), a **chicken coop**, **mushrooms** and a **worm bin**, all linked in a cycle where one module's waste is another's food. This project explains how each module works, the build order in 8 steps and the limits with no sugar-coating, with a source for every number. It is for people with land, people preparing for a crisis, and people studying agriculture for space and Mars. The starting point was a third-party Facebook reel; the project does not use his video.
+A buried farm that produces food without relying on the sun: a hydroponic **garden** under LED light, **fish** that feed the plants (aquaponics), a **chicken coop**, **mushrooms** and a **worm bin**, all linked in a cycle where one module's waste is another's food. This project explains how each module works, the build order in 8 steps and the limits with no sugar-coating, with a source for every number. It is for people with land, people preparing for a crisis, and people studying agriculture for space and Mars.
 
 ## 📖 User guide
 
@@ -30,7 +30,7 @@ The full prompt is in the "In practice" section of the guide.
 
 ## The process, start to finish
 
-1. 🧠 **Source**: Facebook reel downloaded and transcribed by inemavox (the transcript stays on the local machine, outside the repo).
+1. 🧠 **Research**: topic chosen by Nei; technical sources gathered in `pesquisa.md`.
 2. 🤖 **Research**: real parameters with sources in `pesquisa.md` (in Portuguese); what has no source is marked.
 3. 🤖 **Page**: `novo-guia.py` builds `guia/index.html` (PT), `guia/en/` and `guia/es/`; banners and photos via Codex.
 4. ⚙️ **Check**: `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py .` until READY; independent reviewer.

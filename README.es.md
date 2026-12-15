@@ -6,7 +6,7 @@
 
 ## Qué es
 
-Una granja enterrada que produce comida sin depender del sol: **huerto** hidropónico con LED, **peces** que abonan las plantas (acuaponía), **gallinero**, **hongos** y **lombricario**, todo unido en un ciclo en que el residuo de uno es el alimento del otro. Este proyecto explica cómo funciona cada módulo, el orden de construcción en 8 pasos y los límites sin adornos, con la fuente de cada número. Es para quien tiene terreno, quien quiere prepararse para una crisis y quien estudia agricultura para el espacio y Marte. El punto de partida fue un reel de terceros en Facebook; el proyecto no usa su video.
+Una granja enterrada que produce comida sin depender del sol: **huerto** hidropónico con LED, **peces** que abonan las plantas (acuaponía), **gallinero**, **hongos** y **lombricario**, todo unido en un ciclo en que el residuo de uno es el alimento del otro. Este proyecto explica cómo funciona cada módulo, el orden de construcción en 8 pasos y los límites sin adornos, con la fuente de cada número. Es para quien tiene terreno, quien quiere prepararse para una crisis y quien estudia agricultura para el espacio y Marte.
 
 ## 📖 Guía de uso
 
@@ -30,7 +30,7 @@ El pedido completo está en la sección "En la práctica" de la guía.
 
 ## El proceso, de principio a fin
 
-1. 🧠 **Fuente**: reel de Facebook descargado y transcrito por inemavox (la transcripción queda solo en la máquina local, fuera del repo).
+1. 🧠 **Investigación**: tema elegido por Nei; fuentes técnicas reunidas en `pesquisa.md`.
 2. 🤖 **Investigación**: parámetros reales con fuente en `pesquisa.md` (en portugués); lo que no tiene fuente está marcado.
 3. 🤖 **Página**: `novo-guia.py` arma `guia/index.html` (PT), `guia/en/` y `guia/es/`; banners y fotos con Codex.
 4. ⚙️ **Revisión**: `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py .` hasta LISTO; revisor independiente.

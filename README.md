@@ -6,7 +6,7 @@
 
 ## O que é
 
-Uma fazenda enterrada que produz comida sem depender do sol: **horta** hidropônica com LED, **peixes** que adubam as plantas (aquaponia), **galinheiro**, **cogumelos** e **minhocário**, tudo ligado num ciclo em que o resíduo de um é o alimento do outro. Este projeto explica como cada módulo funciona, a ordem de construção em 8 passos e os limites sem enfeite, com a fonte de cada número. É para quem tem terreno, quer se preparar para uma crise ou estuda agricultura para o espaço e Marte. O ponto de partida foi um reel de terceiro no Facebook; o projeto não usa o vídeo dele.
+Uma fazenda enterrada que produz comida sem depender do sol: **horta** hidropônica com LED, **peixes** que adubam as plantas (aquaponia), **galinheiro**, **cogumelos** e **minhocário**, tudo ligado num ciclo em que o resíduo de um é o alimento do outro. Este projeto explica como cada módulo funciona, a ordem de construção em 8 passos e os limites sem enfeite, com a fonte de cada número. É para quem tem terreno, quer se preparar para uma crise ou estuda agricultura para o espaço e Marte.
 
 ## 📖 Guia de uso
 
@@ -30,7 +30,7 @@ O pedido completo está na seção "Na prática" do guia.
 
 ## O processo, do início ao fim
 
-1. 🧠 **Fonte**: reel do Facebook baixado e transcrito pelo inemavox (transcrição fica só na máquina local, fora do repo).
+1. 🧠 **Pesquisa**: tema escolhido pelo Nei; fontes técnicas reunidas em `pesquisa.md`.
 2. 🤖 **Pesquisa**: parâmetros reais com fonte em `pesquisa.md`; o que não tem fonte está marcado.
 3. 🤖 **Página**: `novo-guia.py` monta `guia/index.html` (PT), `guia/en/` e `guia/es/`; banners e fotos pelo Codex.
 4. ⚙️ **Conferência**: `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py .` até PRONTO; revisor independente.
