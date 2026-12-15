@@ -1,7 +1,7 @@
 # CONTINUAR: Fazenda subterrânea (15/12/2026 ~13:50)
 
 ## Pedido do Nei (Telegram, job #210488)
-"crie um vídeo e um projeto. preparando para sobreviver no futuro seja na terra no espaço ou em Marte" (reel (link do reel omitido)). "Quero que me faça esse projeto **ensinando como fazer essa estrutura toda**, cria **um vídeo usando esses recursos** e também **um vídeo mostrando esse projeto**, publica no **Live 10 (eventos extremos)** e **publique no portal**."
+"crie um vídeo e um projeto. preparando para sobreviver no futuro seja na terra no espaço ou em Marte". "Quero que me faça esse projeto **ensinando como fazer essa estrutura toda**, cria **um vídeo usando esses recursos** e também **um vídeo mostrando esse projeto**, publica no **Live 10 (eventos extremos)** e **publique no portal**."
 
 ## Feito
 - Reel baixado e transcrito (inemavox). Conteúdo: fazenda enterrada com horta hidropônica LED, aquaponia, galinheiro, cogumelos, minhocário; na superfície só painéis solares, ventilação, poço e porta.

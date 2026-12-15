@@ -30,7 +30,7 @@ O pedido completo está na seção "Na prática" do guia.
 
 ## O processo, do início ao fim
 
-1. 🧠 **Fonte**: reel do Facebook baixado e transcrito pelo inemavox (`fonte/`).
+1. 🧠 **Fonte**: reel do Facebook baixado e transcrito pelo inemavox (transcrição fica só na máquina local, fora do repo).
 2. 🤖 **Pesquisa**: parâmetros reais com fonte em `pesquisa.md`; o que não tem fonte está marcado.
 3. 🤖 **Página**: `novo-guia.py` monta `guia/index.html` (PT), `guia/en/` e `guia/es/`; banners e fotos pelo Codex.
 4. ⚙️ **Conferência**: `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py .` até PRONTO; revisor independente.

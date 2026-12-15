@@ -30,7 +30,7 @@ The full prompt is in the "In practice" section of the guide.
 
 ## The process, start to finish
 
-1. 🧠 **Source**: Facebook reel downloaded and transcribed by inemavox (`fonte/`, in Portuguese).
+1. 🧠 **Source**: Facebook reel downloaded and transcribed by inemavox (the transcript stays on the local machine, outside the repo).
 2. 🤖 **Research**: real parameters with sources in `pesquisa.md` (in Portuguese); what has no source is marked.
 3. 🤖 **Page**: `novo-guia.py` builds `guia/index.html` (PT), `guia/en/` and `guia/es/`; banners and photos via Codex.
 4. ⚙️ **Check**: `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py .` until READY; independent reviewer.
